@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Plateforme Religieuse</title>
+    <link rel="stylesheet" href="style-global.css">
+    <link rel="stylesheet" href="accueil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        // Sécurité : Vérification immédiate de la connexion 
+        if (!localStorage.getItem('userToken')) {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="accueil.html" class="home-link">
+                <div class="profile-home-wrapper">
+                    <img src="https://via.placeholder.com/40" alt="Profil" class="profile-img">
+                    <i class="fas fa-home home-icon"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Rechercher un livre, enseignant...">
+                <select id="langFilter">
+                    <option value="">Toutes les langues</option>
+                    <option value="fr">Français</option>
+                    <option value="ar">Arabe</option>
+                    <option value="wolof">Wolof</option>
+                </select>
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="menu-dropdown">
+                <button class="menu-trigger"><i class="fas fa-bars"></i></button>
+                <div class="menu-content">
+                    <a href="publier.html"><i class="fas fa-plus"></i> Publier du contenu</a>
+                    <a href="mes-publications.html"><i class="fas fa-list"></i> Mes publications</a>
+                    <a href="modifier-profil.html"><i class="fas fa-user-cog"></i> Modifier mon profil</a>
+                    <hr>
+                    <button onclick="logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Me déconnecter</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="publications-grid" id="pubGrid">
+            <div class="pub-card">
+                <div class="book-photo-container" onclick="openAudioList('cours-01')">
+                    <img src="https://via.placeholder.com/200x300" alt="Livre" class="book-cover">
+                    <span class="audio-badge"><i class="fas fa-volume-up"></i> 15 audios</span>
+                </div>
+                <div class="pub-details">
+                    <h3>Nom du Livre Enseigné</h3>
+                    <p class="teacher-name">Enseignant : Nom de l'enseignant</p>
+                    <div class="pub-footer">
+                        <span class="lang-tag">Français</span>
+                        <button class="like-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="audioModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Liste des audios</h2>
+            <ul class="audio-list">
+                <li class="audio-item">
+                    <span class="audio-title">01. Introduction au chapitre 1</span>
+                    <div class="audio-actions">
+                        <button onclick="toggleAudio(this, 'url-audio-1')" class="action-btn play-btn"><i class="fas fa-play"></i></button>
+                        <a href="url-audio-1" download class="action-btn download-btn"><i class="fas fa-download"></i></a>
+                    </div>
+                </li>
+                </ul>
+        </div>
+    </div>
+
+    <script src="accueil.js"></script>
+</body>
+</html>

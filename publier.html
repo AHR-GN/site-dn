@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publier du contenu - Portail Religieux</title>
+    <link rel="stylesheet" href="style-global.css">
+    <link rel="stylesheet" href="publier.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        if (!localStorage.getItem('userToken')) window.location.href = "index.html";
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="accueil.html" class="home-link">
+                <div class="profile-home-wrapper">
+                    <img src="https://via.placeholder.com/40" alt="Profil" class="profile-img">
+                    <i class="fas fa-home home-icon"></i>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="accueil.html" class="back-btn">Retour à l'accueil</a>
+        </div>
+    </nav>
+
+    <main class="form-container">
+        <h1>Publier un nouveau contenu</h1>
+        <form id="publicationForm" onsubmit="handleUpload(event)">
+            <div class="form-group">
+                <label for="contentType">Type de publication</label>
+                <select id="contentType" required onchange="toggleFormFields()">
+                    <option value="" disabled selected>Choisir un type...</option>
+                    <option value="cours">Cours</option>
+                    <option value="preche">Prêche</option>
+                </select>
+            </div>
+
+            <div id="fieldsCours" class="dynamic-fields" style="display:none;">
+                <div class="form-group">
+                    <label>Nom du livre</label>
+                    <input type="text" name="nomLivre" placeholder="Ex: Riyad As-Salihin">
+                </div>
+                <div class="form-group">
+                    <label>Nom de l'enseignant</label>
+                    <input type="text" name="nomEnseignant" placeholder="Nom de l'enseignant">
+                </div>
+                <div class="form-group">
+                    <label>Langue utilisée</label>
+                    <input type="text" name="langueCours" placeholder="Ex: Français, Arabe...">
+                </div>
+                <div class="form-group">
+                    <label>Photo de couverture du livre</label>
+                    <input type="file" name="photoLivre" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Audios du livre (Illimités)</label>
+                    <input type="file" id="audioFiles" multiple accept="audio/*" onchange="listSelectedAudios()">
+                    <div id="audioListPreview" class="file-preview-list"></div>
+                </div>
+            </div>
+
+            <div id="fieldsPreche" class="dynamic-fields" style="display:none;">
+                <div class="form-group">
+                    <label>Titre du Prêche</label>
+                    <input type="text" name="titrePreche" placeholder="Ex: Le rappel du Vendredi">
+                </div>
+                <div class="form-group">
+                    <label>Nom du prêcheur</label>
+                    <input type="text" name="nomPrecheur" placeholder="Nom du prêcheur">
+                </div>
+                <div class="form-group">
+                    <label>Ajouter une photo</label>
+                    <input type="file" name="photoPreche" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Fichier Audio</label>
+                    <input type="file" name="audioPreche" accept="audio/*">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="window.location.href='accueil.html'">Abandonner</button>
+                <button type="submit" class="btn-submit">Publier</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="publier.js"></script>
+</body>
+</html>

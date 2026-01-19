@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Cours - Portail Religieux</title>
+    <link rel="stylesheet" href="style-global.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        if (!localStorage.getItem('userToken')) window.location.href = "index.html";
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="accueil.html" class="home-link">
+                <div class="profile-home-wrapper">
+                    <img src="https://via.placeholder.com/40" alt="Profil" class="profile-img">
+                    <i class="fas fa-home home-icon"></i>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button onclick="window.history.back()" class="btn-back"><i class="fas fa-arrow-left"></i> Retour</button>
+        </div>
+    </nav>
+
+    <main class="details-container">
+        <section class="content-header">
+            <div class="header-image">
+                <img src="https://via.placeholder.com/250x350" alt="Couverture du livre" id="coverImg">
+            </div>
+            <div class="header-info">
+                <h1 id="bookTitle">Nom du Livre Enseigné</h1>
+                <p class="teacher-tag"><i class="fas fa-chalkboard-teacher"></i> Enseignant : <span id="teacherName">Cheikh Ahmad</span></p>
+                <p class="lang-tag"><i class="fas fa-language"></i> Langue : <span id="contentLang">Arabe</span></p>
+                <div class="stats">
+                    <span><i class="fas fa-headphones"></i> <span id="audioCount">15</span> audios</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="playlist-section">
+            <h2>Playlist des leçons</h2>
+            <div class="audio-list" id="playlist">
+                <div class="audio-item">
+                    <div class="audio-info">
+                        <span class="audio-index">01</span>
+                        <span class="audio-name">Introduction et premier chapitre</span>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="control-btn play" onclick="handlePlay(this, 'audio1')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <a href="#" class="control-btn download" title="Télécharger">
+                            <i class="fas fa-download"></i>
+                        </a>
+                        <audio id="audio1" src="votre-audio-1.mp3"></audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="details.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* Thème de couleur partagé entre toutes les pages */
+:root {
+    --primary: #2c3e50;
+    --accent: #d4af37; /* Or religieux */
+    --bg-light: #f9fbfc;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    border-top: 5px solid var(--accent);
+}
+
+.religious-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.login-header h1 {
+    color: var(--primary);
+    font-size: 1.6rem;
+    margin: 10px 0;
+}
+
+.login-header p {
+    color: #7f8c8d;
+    margin-bottom: 30px;
+}
+
+.login-footer {
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: #95a5a6;
+}
+
+/* Bouton Google centré */
+.g_id_signin {
+    display: flex;
+    justify-content: center;
+}

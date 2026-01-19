@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier mon profil - Portail Religieux</title>
+    <link rel="stylesheet" href="style-global.css">
+    <link rel="stylesheet" href="profil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        if (!localStorage.getItem('userToken')) window.location.href = "index.html";
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="accueil.html" class="home-link">
+                <div class="profile-home-wrapper">
+                    <img src="https://via.placeholder.com/40" alt="Profil" id="navProfilePic" class="profile-img">
+                    <i class="fas fa-home home-icon"></i>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <span id="userNameDisplay">Chargement...</span>
+        </div>
+    </nav>
+
+    <main class="profil-container">
+        <h1>Paramètres du profil</h1>
+        
+        <form id="profileForm" onsubmit="updateProfile(event)">
+            <div class="photo-edit-section">
+                <div class="current-photo-wrapper">
+                    <img src="https://via.placeholder.com/150" alt="Ma Photo" id="previewPhoto" class="large-profile-pic">
+                    <label for="uploadPhoto" class="edit-overlay"><i class="fas fa-camera"></i></label>
+                </div>
+                <input type="file" id="uploadPhoto" accept="image/*" style="display:none;" onchange="previewImage(this)">
+            </div>
+
+            <div class="form-group">
+                <label for="editName">Nom complet</label>
+                <input type="text" id="editName" value="Utilisateur Actuel" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="window.location.href='accueil.html'">Annuler</button>
+                <button type="submit" class="btn-submit">Modifier</button>
+            </div>
+        </form>
+
+        <div class="danger-zone">
+            <h2>Zone de danger</h2>
+            <p>Une fois votre compte supprimé, il n'y a pas de retour en arrière. Tout votre contenu (cours et prêches) sera définitivement effacé.</p>
+            <button class="btn-delete" onclick="showDeleteConfirm()">Supprimer mon compte</button>
+        </div>
+    </main>
+
+    <div id="deleteModal" class="modal">
+        <div class="modal-content danger-modal">
+            <i class="fas fa-exclamation-triangle warning-icon"></i>
+            <h3>Êtes-vous vraiment sûr?</h3>
+            <p>Cette action est **définitive**. Votre compte et tout son contenu associé seront supprimés de nos serveurs immédiatement.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeDeleteModal()">Conserver mon compte</button>
+                <button class="btn-confirm-delete" onclick="executeAccountDeletion()">Oui, supprimer définitivement</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="profil.js"></script>
+</body>
+</html>

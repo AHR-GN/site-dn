@@ -1,0 +1,57 @@
+/* details.css - Optimisation pour l'écoute [12, 6] */
+
+.details-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.content-header {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.header-image img {
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.header-info h1 { color: var(--primary); margin-top: 0; }
+.teacher-tag,.lang-tag { color: #555; font-size: 1.1rem; margin: 10px 0; }
+
+/* Playlist Design [13] */
+.playlist-section h2 { border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+
+.audio-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 25px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.audio-item:hover { background: #f0f4f8; }
+
+.audio-index { font-weight: bold; color: var(--accent); margin-right: 15px; }
+
+.control-btn {
+    background: none; border: none; font-size: 1.2rem;
+    color: var(--primary); cursor: pointer; margin-left: 15px;
+}
+
+.control-btn.play { color: var(--accent); }
+.control-btn.download { color: #7f8c8d; }
+
+@media (max-width: 600px) {
+   .content-header { flex-direction: column; text-align: center; }
+   .header-image img { width: 150px; }
+}
