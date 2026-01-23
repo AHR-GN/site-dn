@@ -38,25 +38,41 @@
         <p class="login-footer">Accès réservé aux membres de la communauté.</p>
     </div>
 
-    <script>
-        /**
-         * Gère la réponse de Google et lie cette page à l'accueil. [3, 10]
-         */
-        function handleCredentialResponse(response) {
-            console.log("JWT reçu : " + response.credential);
-            
-            // Simulation de validation de session (Backend nécessaire en production)
-            localStorage.setItem('userToken', response.credential);
-            
-            // Redirection vers la page suivante (Lien entre index et accueil)
-            window.location.href = "accueil.html";
-        }
+<script type="module">
+    // 1. Importation des fonctions Firebase nécessaires
+    import { auth } from './firebase-config.js'; 
+    import { GoogleAuthProvider, signInWithCredential, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-        // Vérification si déjà connecté pour éviter de repasser par le login
-        if (localStorage.getItem('userToken')) {
+    /**
+     * Gère la réponse de Google et connecte l'utilisateur à Firebase
+     */
+    window.handleCredentialResponse = async (response) => {
+        try {
+            // Créer un identifiant Firebase avec le jeton JWT de Google
+            const credential = GoogleAuthProvider.credential(response.credential);
+            
+            // Connecter l'utilisateur à Firebase
+            const result = await signInWithCredential(auth, credential);
+            
+            console.log("Utilisateur connecté à Firebase :", result.user.displayName);
+            
+            // Redirection vers l'accueil
             window.location.href = "accueil.html";
+        } catch (error) {
+            console.error("Erreur de connexion Firebase :", error.message);
+            alert("La connexion a échoué. Veuillez réessayer.");
         }
-    </script>
-    <script src="https://kit.fontawesome.com/your-code.js" crossorigin="anonymous"></script>
+    };
+
+    // 2. Surveillance de l'état de connexion (Remplace le localStorage manuel)
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            // Si l'utilisateur est déjà logué, on peut le rediriger
+            if (window.location.pathname.includes("login.html")) {
+                window.location.href = "accueil.html";
+            }
+        }
+    });
+</script>
 </body>
 </html>
