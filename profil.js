@@ -1,3 +1,29 @@
+import { auth, storage, db } from './firebase-config.js';
+import { updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+async function handleUpdateProfile(e) {
+    e.preventDefault();
+    const user = auth.currentUser;
+    const newName = document.getElementById('editName').value;
+    const file = document.getElementById('uploadPhoto').files[0];
+
+    try {
+        let photoURL = user.photoURL;
+
+        if (file) {
+            const storageRef = ref(storage, `profiles/${user.uid}`);
+            await uploadBytes(storageRef, file);
+            photoURL = await getDownloadURL(storageRef);
+        }
+
+        await updateProfile(user, { displayName: newName, photoURL: photoURL });
+        alert("Profil mis à jour !");
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 /**
  * profil.js - Logique de mise à jour et suppression [13, 10]
  */
@@ -52,3 +78,4 @@ function executeAccountDeletion() {
         }
     });
 </script>
+
