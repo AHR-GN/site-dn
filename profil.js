@@ -38,3 +38,17 @@ function executeAccountDeletion() {
     alert("Votre compte a été supprimé définitivement. Nous sommes désolés de vous voir partir.");
     window.location.href = "index.html";
 }
+<script type="module">
+    import { auth } from './firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            window.location.href = "index.html"; // Redirige si non connecté
+        } else {
+            // Optionnel : Mettre à jour la photo de profil partout
+            const profilePics = document.querySelectorAll('.profile-img');
+            profilePics.forEach(img => img.src = user.photoURL || 'https://via.placeholder.com/40');
+        }
+    });
+</script>
